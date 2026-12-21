@@ -2,6 +2,10 @@
 
 Project 4 · Turn core Java skills into a RESTful API with Spring MVC, dependency injection, DTOs, validation and HTTP status codes.
 
+## Starter branch
+
+The service implementation contains intentional TODOs. Start with LEARNING.md; do not copy the complete reference until you have attempted the milestones.
+
 ## How to learn
 
 The **main** branch is a complete reference. Switch to **starter** for TODOs in the service layer and implement it yourself. Read [LEARNING.md](LEARNING.md) and [API.md](API.md). Tests intentionally fail in starter until you implement the rules. Code comments explain classes, annotations, methods and important design decisions.

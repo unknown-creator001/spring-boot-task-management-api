@@ -7,52 +7,41 @@ import learning.tasks.TaskDtos.UpdateTask;
 import learning.tasks.TaskDtos.TaskResponse;
 
 /**
- * The service implements use cases and translates missing records into business
- * errors. It does not know about JSON, HTTP request paths or the web server.
- *
- * @Service registers a Spring-managed bean. Constructor injection supplies its
- * dependency; using a constructor makes the class easy to instantiate in tests.
+ * Implement the use cases in milestone order. The repository and controller are
+ * supplied so you can focus on the service first. See LEARNING.md and API.md.
  */
 @Service
 public class TaskService {
     private final TaskRepository repository;
 
-    public TaskService(TaskRepository repository) {
-        this.repository = repository;
-    }
+    // Constructor injection: Spring provides the existing repository bean.
+    public TaskService(TaskRepository repository) { this.repository = repository; }
 
-    /** Normalize user text, create a TODO task and convert it to a response DTO. */
+    /** TODO milestone 2: normalize input, create and map response. */
     public TaskResponse create(CreateTask request) {
-        Task task = repository.create(request.title().strip(), normalize(request.description()));
-        return TaskResponse.from(task);
+        throw new UnsupportedOperationException("TODO: create task");
     }
 
-    /** Retrieve ordered tasks, optionally filtering by a requested status. */
+    /** TODO milestone 2: return DTOs for matching tasks (null = all). */
     public List<TaskResponse> list(TaskStatus status) {
-        // map converts each domain value to the public response representation.
-        return repository.findAll(status).stream().map(TaskResponse::from).toList();
+        throw new UnsupportedOperationException("TODO: list tasks");
     }
 
-    /** orElseThrow creates a 404 business error rather than returning null. */
+    /** TODO milestone 2: return requested DTO or throw ApiException.notFound. */
     public TaskResponse get(long id) {
-        return TaskResponse.from(repository.findById(id)
-                .orElseThrow(() -> ApiException.notFound("Task not found.")));
+        throw new UnsupportedOperationException("TODO: get task");
     }
 
-    /** Replace editable fields; the repository atomically preserves the ID. */
+    /** TODO milestone 3: replace fields while retaining ID, reject missing ID. */
     public TaskResponse update(long id, UpdateTask request) {
-        return TaskResponse.from(repository.replace(id, request.title().strip(),
-                        normalize(request.description()), request.status())
-                .orElseThrow(() -> ApiException.notFound("Task not found.")));
+        throw new UnsupportedOperationException("TODO: update task");
     }
 
-    /** Delete or return a meaningful 404 if the ID never existed or was deleted. */
+    /** TODO milestone 3: delete and reject an unknown ID. */
     public void delete(long id) {
-        if (!repository.delete(id)) throw ApiException.notFound("Task not found.");
+        throw new UnsupportedOperationException("TODO: delete task");
     }
 
-    /** This API consistently represents a missing description as an empty string. */
-    private String normalize(String text) {
-        return text == null ? "" : text.strip();
-    }
+    // Helper: normalize nullable optional description consistently.
+    private String normalize(String text) { return text == null ? "" : text.strip(); }
 }
